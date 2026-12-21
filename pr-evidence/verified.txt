@@ -1,0 +1,12 @@
+Permission Keys before / /excel/keys.csv 200 23 tables
+Permission Keys before /pr/42/ /excel/keys.csv 404 0 tables
+history before edge {"correctRow":false,"info":"minikube v1.25.2","orphaned":1}
+history before stable {"correctRow":false,"info":"minikube v1.23.9","orphaned":1}
+shortcode before edge {"correctRow":true,"info":"minikube v1.25.2","orphaned":1}
+shortcode before stable {"correctRow":true,"info":"minikube v1.23.9","orphaned":1}
+Permission Keys after / /excel/keys.csv 200 23 tables
+Permission Keys after /pr/42/ /pr/42/excel/keys.csv 200 23 tables
+history after edge {"correctRow":true,"info":"minikube v1.24.7","orphaned":0}
+history after stable {"correctRow":true,"info":"minikube v1.20.1","orphaned":0}
+shortcode after edge {"correctRow":true,"info":"minikube v1.25.2","orphaned":0}
+shortcode after stable {"correctRow":true,"info":"minikube v1.23.9","orphaned":0}
