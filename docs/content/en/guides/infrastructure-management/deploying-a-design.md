@@ -14,6 +14,24 @@ Use this guide to put a [Design]({{< ref "concepts/logical/designs.md" >}}) onto
 - That Connection assigned to an Environment. The deployment wizard only offers clusters that belong to an Environment. To assign one, see [Sharing a Cluster with Your Team]({{< ref "guides/infrastructure-management/sharing-a-cluster-with-your-team.md#create-an-environment-and-add-the-cluster" >}}), or use the **Environments** column in **Lifecycle → Connections**.
 - Permission to deploy designs. If the **Deploy** action is disabled, ask your organization admin.
 
+## Check a design file offline (optional)
+
+If you edit a design in Git, you can catch errors before importing it into Meshery. Save a single [Meshery Design in YAML format]({{< ref "guides/configuration-management/import-export-designs.md#export-a-design" >}}) as `design.yaml` and run the following command without a Meshery Server or cluster connection.
+
+```bash
+mesheryctl design lint design.yaml
+```
+
+Use the path in each finding to locate the problem. For example, `duplicate-id` at `/components/1/id` means the second component shares an ID with an earlier component. Give each component a unique ID and check that relationship selectors still point to the intended components.
+
+Even if the report starts with `no issues found`, check the last line for skipped components. When a component has no embedded schema, the linter skips its configuration and reports how many components it skipped. If you have a checkout of the Meshery repository, you can check against its local model definitions instead. Replace `./models` with the path to the checkout's `models` directory.
+
+```bash
+mesheryctl design lint design.yaml --models-dir ./models
+```
+
+The linter checks that the component definitions exist and uses their schemas in preference to embedded schemas. Continue with **Validate Design** and **Dry Run** below. Only the dry run checks whether your target clusters would accept the resources.
+
 ## Deploy a design
 
 1. Open **Configuration → Designs**.
