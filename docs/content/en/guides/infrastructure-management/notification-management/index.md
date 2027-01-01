@@ -122,7 +122,25 @@ mesheryctl event list --severity error,critical
 mesheryctl event list --category connection --status unread
 ```
 
-Add `--output-format json` for the full events, including the details of an error. See the [command reference]({{< ref "reference/mesheryctl/event/list.md" >}}) for all options.
+### Find the error code for a failed connection
+
+The table shows a description. To inspect the error details, request JSON. The following example saves the 25 most recent connection errors and critical events, then uses `jq` to show the time, description and error code of each event.
+
+```bash
+mesheryctl event list --category connection --severity error,critical \
+  --page 1 --pagesize 25 --output-format json > connection-events.json
+jq '.events[] | {createdAt, description, code: .metadata.error.code}' connection-events.json
+```
+
+If `code` is `null`, the event has no code at that path. Inspect the full event in `connection-events.json` for other details.
+
+JSON output contains one page. Compare `totalCount` with the number of events on the first page to see if there are older matches.
+
+```bash
+jq '{shown: (.events | length), totalCount}' connection-events.json
+```
+
+To read the next page, change `--page 1` to `--page 2` and keep the same filters and page size. The CLI numbers pages from 1, so the first response can show `"page": 0`. See the [command reference]({{< ref "reference/mesheryctl/event/list.md" >}}) for all options.
 
 ## How long Meshery keeps notifications
 
